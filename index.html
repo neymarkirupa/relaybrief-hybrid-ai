@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="Turn rough volunteer shift notes into clear, private-first handoffs with Firebase hybrid AI.">
+    <title>RelayBrief — Better handoffs, less friction</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="RelayBrief home">
+        <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>relaybrief<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-note"><span class="online-dot" aria-hidden="true"></span> PRIVATE-FIRST BY DESIGN</div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE SHIFT HANDOFF, REIMAGINED</p>
+          <h1>Make the next<br>shift <span>feel caught up.</span></h1>
+          <p class="hero-intro">Turn rough notes into a clear handoff: what changed, what needs doing, and what the next person should know.</p>
+          <div class="hero-proof">
+            <span class="proof-icon" aria-hidden="true">↗</span>
+            <span>Runs on your device when available.<br>Cloud fallback is always your choice.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="orbit-core"><span>R</span></div>
+          <div class="orbit-label label-private">ON-DEVICE</div>
+          <div class="orbit-label label-cloud">CLOUD</div>
+          <div class="orbit-center">LOCAL<br><b>↔</b><br>FALLBACK</div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">01 / YOUR HANDOFF</p>
+            <h2 id="workspace-title">From scattered notes<br>to a shared starting point.</h2>
+          </div>
+          <p class="workspace-aside">No account. No saved history.<br>Your draft stays in this tab.</p>
+        </div>
+
+        <div class="handoff-grid">
+          <form id="handoff-form" class="note-card">
+            <div class="card-heading">
+              <div>
+                <span class="step-number">A</span>
+                <h3>Drop in your notes</h3>
+              </div>
+              <span class="counter" id="char-count">0 / 2,000</span>
+            </div>
+            <label class="sr-only" for="shift-notes">Notes to turn into a handoff brief</label>
+            <textarea id="shift-notes" name="notes" maxlength="2000" placeholder="What happened this shift? What is still open? Add only the details the next person needs." required></textarea>
+            <div class="sample-row">
+              <button id="load-example" class="text-button" type="button">Try a sample note <span aria-hidden="true">↗</span></button>
+              <span class="sample-hint">Use anonymized, non-sensitive notes.</span>
+            </div>
+
+            <div class="privacy-control">
+              <div class="privacy-symbol" aria-hidden="true">◈</div>
+              <div class="privacy-copy">
+                <p class="privacy-title" id="allow-cloud-label">Allow cloud fallback</p>
+                <p>If this device can’t run the model, send the note to Google’s Gemini service through Firebase AI Logic. Leave off for on-device-only use.</p>
+              </div>
+              <label class="switch">
+                <input id="allow-cloud" type="checkbox" role="switch" aria-labelledby="allow-cloud-label">
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary" id="make-brief" type="submit" disabled>
+                <span id="button-label">Check Firebase setup</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="button button-quiet" id="clear-notes" type="button">Clear</button>
+            </div>
+            <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <section class="brief-card" aria-labelledby="brief-heading">
+            <div class="card-heading">
+              <div>
+                <span class="step-number step-number-output">B</span>
+                <h3 id="brief-heading">Your handoff brief</h3>
+              </div>
+              <span class="source-pill" id="source-pill"><span></span> WAITING</span>
+            </div>
+            <div class="brief-empty" id="brief-empty">
+              <div class="empty-mark" aria-hidden="true"><span>↙</span><span>↗</span></div>
+              <p>Your next shift starts here.</p>
+              <span>Add notes and create a brief to see a concise handoff.</span>
+            </div>
+            <pre id="brief-output" class="brief-output" hidden></pre>
+            <div class="brief-footer" id="brief-footer" hidden>
+              <p><span class="footer-check" aria-hidden="true">✓</span> Review before sharing. AI can miss context.</p>
+              <button id="copy-brief" class="copy-button" type="button">Copy brief <span aria-hidden="true">⧉</span></button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="how-it-works" aria-label="How RelayBrief uses hybrid AI">
+        <div class="how-item">
+          <span class="how-index">01</span>
+          <div><h3>Start with the device</h3><p>When Chrome’s local model is available, Firebase AI Logic can process a single-turn text brief on-device.</p></div>
+        </div>
+        <div class="how-divider" aria-hidden="true"></div>
+        <div class="how-item">
+          <span class="how-index">02</span>
+          <div><h3>Fallback by permission</h3><p>Hybrid mode prefers on-device inference, then falls back to Google-hosted Gemini only when you opt in.</p></div>
+        </div>
+        <div class="how-divider" aria-hidden="true"></div>
+        <div class="how-item">
+          <span class="how-index">03</span>
+          <div><h3>Keep the human in charge</h3><p>Review, edit, and share the brief yourself. RelayBrief never sends it to teammates.</p></div>
+        </div>
+      </section>
+
+      <section class="setup-notice" id="setup-notice" aria-labelledby="setup-title" hidden>
+        <div class="setup-icon" aria-hidden="true">!</div>
+        <div>
+          <h2 id="setup-title">Connect a Firebase project to turn on AI</h2>
+          <p>Firebase AI Logic and App Check need a project configuration before requests can run. Follow the setup steps in the repository README; no API keys or debug tokens are included in this page.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#" aria-label="RelayBrief home">
+        <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>relaybrief<span class="brand-dot">.</span></span>
+      </a>
+      <p>Good handoffs make room for good work.</p>
+      <span class="footer-tag">BUILT FOR THE IN-BETWEEN</span>
+    </footer>
+  </body>
+</html>
