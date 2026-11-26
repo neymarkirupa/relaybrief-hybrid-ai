@@ -54,7 +54,7 @@ npm run build
 ## Hackathon submission assets
 
 - [Project description draft](./DEVPOST_DRAFT.md)
-- Hosted URL (after GitHub Pages is enabled): https://neymarkirupa.github.io/relaybrief-hybrid-ai/
+- Hosted UI: https://neymarkirupa.github.io/relaybrief-hybrid-ai/ (AI requests require the Firebase configuration below)
 - [Source repository](https://github.com/neymarkirupa/relaybrief-hybrid-ai)
 
 The hosted page needs Firebase project configuration before AI requests can run. A public, under-three-minute YouTube demo video must also be recorded before submission. Do not claim successful hybrid inference until the result's reported inference source has been verified in the target Chrome/Firebase setup.
