@@ -29,3 +29,11 @@ Cloud fallback can send the note to Google's hosted Gemini service through Fireb
 - Hosted UI: https://neymarkirupa.github.io/relaybrief-hybrid-ai/ (AI requests require Firebase project/App Check configuration)
 - Source: https://github.com/neymarkirupa/relaybrief-hybrid-ai
 - Demo video: not recorded yet
+
+## Submission status
+
+The Devpost draft has the project name and tagline, but it has not been
+submitted. The hosted demo still needs production Firebase/App Check
+configuration, successful inference verification, and the required public or
+unlisted under-three-minute demo video. Required eligibility details and
+attestations have not been completed.
